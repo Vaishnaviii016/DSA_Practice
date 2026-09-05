@@ -1,0 +1,31 @@
+#include<iostream>
+using namespace std;
+
+
+void selectionSort(int n , int arr[]){
+    for(int i=0; i<=n-2; i++){
+        int min = i;
+        for(int j=i; j<=n-1; j++){
+         if(arr[j] < arr[min]){
+            min = j;
+         }
+
+         int temp = arr[i];
+         arr[i]  = arr[min];
+         arr[min] = temp;
+        }
+    }
+}
+int main(){
+    int n ;
+    cout<<"Enter the value of array you want to sort"<<endl;
+    cin>>n;
+    int arr[n];
+    for(int i=0; i<n; i++){
+        cin>>arr[i];
+    }
+    selectionSort(n , arr);
+    for(int i=0; i<n; i++){
+        cout<<arr[i]<<" ";
+    }
+}
