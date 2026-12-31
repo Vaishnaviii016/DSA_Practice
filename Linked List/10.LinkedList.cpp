@@ -18,12 +18,22 @@ Node*convertArrtoLL(vector<int>arr){
       Node*temp = new Node;
       temp->data = arr[i];
       temp->next= nullptr;
-      mover
+      mover->next = temp;
+      mover = temp;
   }
+  return head;
 }
 
 int main(){
     vector<int>arr = {10,20,30,40,50};
+    Node* head = convertArrtoLL(arr);
+    cout<<"Head Node : "<<head->data<<endl;
+
+    Node* temp = head;
+    while(temp != nullptr){
+        cout<<temp->data<<" ";
+        temp = temp->next;
+    }
     
 
 }
