@@ -55,6 +55,10 @@ using namespace std;
 
 }*/
 
+
+
+
+
 vector<int> alternateNumber(vector<int>&arr){
     int n = arr.size();
     vector<int> pos , neg;
@@ -96,6 +100,8 @@ vector<int> alternateNumber(vector<int>&arr){
     }
     return arr;
 }
+
+
 
 
 int main(){
