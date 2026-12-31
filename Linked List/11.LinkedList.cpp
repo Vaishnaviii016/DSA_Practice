@@ -49,6 +49,33 @@ Node*deleteTail(Node*head){
 }
 
 
+Node* deleteKthPosition(Node*head , int k ){
+    Node*temp = head;
+    Node* prev = nullptr;
+
+    if(head == nullptr) return head;
+    if(k == 1){
+         head = head->next;
+    delete(temp);
+    return head;
+    }
+
+    int cnt = 0;
+    while(temp != nullptr){
+        cnt++;
+        if(cnt == k ){
+            prev->next = prev->next->next;
+            delete(temp);
+            break;
+        }
+        prev = temp;
+        temp = temp->next;
+    }
+
+    return head;
+}
+
+
 
 int main(){
    Node*head = create_first(10);
@@ -88,6 +115,15 @@ int main(){
    while(temp2 != nullptr){
     cout<<temp2->data<<" ";
     temp2 = temp2->next;
+   }
+
+   cout<<endl;
+   cout<<"Linked List after deleting the kth Position"<<endl;
+   head = deleteKthPosition(head , 3);
+   Node*temp3  = head;
+   while(temp3 != nullptr){
+    cout<<temp3->data<<" ";
+    temp3 = temp3->next;
    }
 
 
