@@ -53,18 +53,17 @@ Node*deleteHead(Node*head){
 
 Node* deleteTail(Node* head) {
 
-    // Case 1: Empty list
     if (head == nullptr) {
         return nullptr;
     }
 
-    // Case 2: Single node
+    
     if (head->next == nullptr) {
         delete head;
         return nullptr;
     }
 
-    // Case 3: Multiple nodes
+
     Node* temp = head;
 
     while (temp->next != nullptr) {
@@ -74,6 +73,42 @@ Node* deleteTail(Node* head) {
     temp->prev->next = nullptr;
 
     delete temp;
+
+    return head;
+}
+
+Node* deleteKthElement(Node* head , int k ){
+    if(head == nullptr){
+        return NULL;
+    }
+
+    int cnt= 0;
+    Node* kNode = head;
+    while(kNode != nullptr){
+        cnt++;
+        if(cnt == k) break;
+        kNode = kNode->next;
+    }
+
+    Node* back = kNode->prev;
+    Node*front = kNode->next;
+
+    if(back == nullptr && front == nullptr){
+        return nullptr;
+    }
+
+    else if(back == nullptr){
+        return deleteHead(head);
+    }
+
+    else if(front == nullptr){
+        return deleteTail(head);
+    }
+
+    back->next = front;
+    front->prev = back;
+    kNode->next = nullptr;
+    kNode->prev = nullptr;
 
     return head;
 }
@@ -113,5 +148,15 @@ int main(){
    while(temp3 != nullptr){
     cout<<temp3->data<<" ";
     temp3  = temp3->next;
+   }
+
+   cout<<endl;
+
+   cout<<"Doubly linked list after deleting the kth element"<<endl;
+   head = deleteKthElement(head , 3);
+   Node*temp4 = head;
+   while(temp4 != nullptr){
+    cout<<temp4->data<<" ";
+    temp4 = temp4->next;
    }
 }
